@@ -5,127 +5,138 @@
 
 {% block content %}
 <!-- Hero Section -->
-<section class="hero-section text-white text-center py-5" style="background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 50%, #0a58ca 100%);">
-    <div class="container py-5">
-        <h1 class="display-4 fw-bold mb-3">Trouvez le bon professionnel<br>pour vos services à domicile</h1>
-        <p class="lead mb-4">Plombiers, électriciens, baby-sitters et bien plus encore.<br>Réservez en quelques clics !</p>
-        <form action="{% url 'service_list' %}" method="GET" class="row g-2 justify-content-center">
-            <div class="col-md-5">
-                <input type="text" name="q" class="form-control form-control-lg" placeholder="Que recherchez-vous ? (ex: plombier, ménage...)">
+<section class="hero-section">
+    <!-- Decorative shapes -->
+    <div class="deco-circle-1"></div>
+    <div class="deco-circle-2"></div>
+    <div class="deco-circle-3"></div>
+    <div class="deco-lines">
+        <svg width="100" height="100" viewBox="0 0 100 100">
+            {% for i in "0123456789" %}
+            <line x1="0" y1="{{ forloop.counter0|add:'0' }}0" x2="{{ forloop.counter0|add:'0' }}0" y2="100" stroke="#1B4D3E" stroke-width="2" opacity="0.25"/>
+            {% endfor %}
+        </svg>
+    </div>
+
+    <div class="container position-relative" style="z-index: 2;">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center py-5">
+                <h1>Trouvez l'aide de confiance<br>pour vos tâches à domicile</h1>
+                <form action="{% url 'service_list' %}" method="GET" class="hero-search-form mt-5">
+                    <div class="input-group">
+                        <input type="text" name="q" class="form-control hero-search-input" placeholder="De quoi avez-vous besoin ?">
+                        <button type="submit" class="btn hero-search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </form>
             </div>
-            <div class="col-md-3">
-                <input type="text" name="city" class="form-control form-control-lg" placeholder="Ville">
-            </div>
-            <div class="col-md-2">
-                <button type="submit" class="btn btn-warning btn-lg w-100 fw-bold">
-                    <i class="fas fa-search me-1"></i>Chercher
-                </button>
-            </div>
-        </form>
+        </div>
     </div>
 </section>
 
-<!-- Categories Section -->
-<section class="py-5 bg-light">
+<!-- Categories Row (TaskRabbit style icons row) -->
+<section class="categories-section">
     <div class="container">
-        <h2 class="text-center mb-4 fw-bold">Catégories de services</h2>
-        <div class="row g-4">
+        <div class="row justify-content-center">
             {% for category in categories %}
-            <div class="col-md-3 col-6">
-                <a href="{% url 'category_services' pk=category.pk %}" class="text-decoration-none">
-                    <div class="card text-center h-100 border-0 shadow-sm category-card">
-                        <div class="card-body py-4">
-                            <i class="fas {{ category.icon|default:'fa-tools' }} fa-3x text-primary mb-3"></i>
-                            <h5 class="card-title text-dark">{{ category.name }}</h5>
-                            <p class="card-text text-muted small">{{ category.description|truncatewords:10 }}</p>
+            <div class="col">
+                <a href="{% url 'category_services' pk=category.pk %}" class="category-icon-item{% if forloop.first %} active{% endif %}">
+                    <i class="fas {{ category.icon|default:'fa-tools' }}"></i>
+                    <span>{{ category.name }}</span>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3 col-6 stat-item mb-3">
+                <p>Services réalisés :</p>
+                <h3>2,500+</h3>
+            </div>
+            <div class="col-md-3 col-6 stat-item mb-3">
+                <p>Prestataires actifs :</p>
+                <h3>350+</h3>
+            </div>
+            <div class="col-md-3 col-6 stat-item mb-3">
+                <p>Clients satisfaits :</p>
+                <h3>1,800+</h3>
+            </div>
+            <div class="col-md-3 col-6 stat-item mb-3">
+                <p>Villes couvertes :</p>
+                <h3>24+</h3>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Popular Services (like Popular Projects) -->
+<section class="popular-section">
+    <div class="container">
+        <h2>Services populaires</h2>
+        <div class="row g-4">
+            {% for service in featured_services %}
+            <div class="col-lg-3 col-md-4 col-6">
+                <a href="{% url 'service_detail' pk=service.pk %}" class="text-decoration-none">
+                    <div class="card h-100 service-card border-0 shadow-sm">
+                        {% if service.image %}
+                        <img src="{{ service.image.url }}" class="card-img-top" alt="{{ service.title }}" style="height: 200px; object-fit: cover;">
+                        {% else %}
+                        <div class="card-img-top d-flex align-items-center justify-content-center" style="height: 200px; background: linear-gradient(135deg, #E8F6F3, #B8E6C8);">
+                            <i class="fas {{ service.category.icon|default:'fa-tools' }} fa-3x" style="color: #1B4D3E;"></i>
+                        </div>
+                        {% endif %}
+                        <div class="card-body text-center">
+                            <h6 class="card-title mb-1">{{ service.title }}</h6>
+                            <small class="text-muted">À partir de {{ service.price }} DT</small>
                         </div>
                     </div>
                 </a>
             </div>
             {% empty %}
-            <div class="col-12 text-center">
-                <p class="text-muted">Aucune catégorie disponible pour le moment.</p>
-            </div>
-            {% endfor %}
-        </div>
-    </div>
-</section>
-
-<!-- Featured Services -->
-<section class="py-5">
-    <div class="container">
-        <h2 class="text-center mb-4 fw-bold">Services populaires</h2>
-        <div class="row g-4">
-            {% for service in featured_services %}
-            <div class="col-md-4">
-                <div class="card h-100 shadow-sm service-card">
-                    {% if service.image %}
-                    <img src="{{ service.image.url }}" class="card-img-top" alt="{{ service.title }}" style="height: 200px; object-fit: cover;">
-                    {% else %}
-                    <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 200px;">
-                        <i class="fas fa-tools fa-3x text-white"></i>
-                    </div>
-                    {% endif %}
-                    <div class="card-body">
-                        <span class="badge bg-primary mb-2">{{ service.category.name }}</span>
-                        <h5 class="card-title">{{ service.title }}</h5>
-                        <p class="card-text text-muted">{{ service.description|truncatewords:20 }}</p>
-                        <div class="d-flex justify-content-between align-items-center">
-                            <span class="fw-bold text-primary">{{ service.price }} DT/{{ service.get_price_unit_display }}</span>
-                            <span class="text-warning">
-                                {% for i in "12345" %}
-                                    {% if forloop.counter <= service.average_rating %}
-                                        <i class="fas fa-star"></i>
-                                    {% else %}
-                                        <i class="far fa-star"></i>
-                                    {% endif %}
-                                {% endfor %}
-                                <small class="text-muted">({{ service.total_reviews }})</small>
-                            </span>
-                        </div>
-                        <p class="text-muted small mt-2"><i class="fas fa-map-marker-alt me-1"></i>{{ service.city }}</p>
-                    </div>
-                    <div class="card-footer bg-white border-0">
-                        <a href="{% url 'service_detail' pk=service.pk %}" class="btn btn-outline-primary w-100">Voir les détails</a>
-                    </div>
-                </div>
-            </div>
-            {% empty %}
-            <div class="col-12 text-center">
-                <p class="text-muted">Aucun service disponible pour le moment.</p>
+            <div class="col-12 text-center py-4">
+                <p class="text-muted">Aucun service disponible pour le moment. <a href="{% url 'register_prestataire' %}">Soyez le premier prestataire !</a></p>
             </div>
             {% endfor %}
         </div>
         {% if featured_services %}
         <div class="text-center mt-4">
-            <a href="{% url 'service_list' %}" class="btn btn-primary btn-lg">Voir tous les services</a>
+            <a href="{% url 'service_list' %}" class="btn btn-outline-primary btn-lg px-5" style="border-radius: 30px;">Voir tous les services</a>
         </div>
         {% endif %}
     </div>
+
+    <!-- Decorative corner -->
+    <div class="deco-corner-tr"></div>
 </section>
 
 <!-- How It Works -->
-<section class="py-5 bg-light">
+<section class="how-section">
     <div class="container">
-        <h2 class="text-center mb-5 fw-bold">Comment ça marche ?</h2>
+        <h2 class="text-center mb-5">Comment ça marche ?</h2>
         <div class="row g-4 text-center">
             <div class="col-md-3">
-                <div class="step-circle bg-primary text-white mx-auto mb-3">1</div>
+                <div class="step-circle mx-auto mb-3">1</div>
                 <h5>Recherchez</h5>
                 <p class="text-muted">Trouvez le service dont vous avez besoin par catégorie ou localisation</p>
             </div>
             <div class="col-md-3">
-                <div class="step-circle bg-primary text-white mx-auto mb-3">2</div>
+                <div class="step-circle mx-auto mb-3">2</div>
                 <h5>Comparez</h5>
                 <p class="text-muted">Consultez les profils, avis et tarifs des prestataires</p>
             </div>
             <div class="col-md-3">
-                <div class="step-circle bg-primary text-white mx-auto mb-3">3</div>
+                <div class="step-circle mx-auto mb-3">3</div>
                 <h5>Réservez</h5>
                 <p class="text-muted">Choisissez un créneau et réservez en quelques clics</p>
             </div>
             <div class="col-md-3">
-                <div class="step-circle bg-primary text-white mx-auto mb-3">4</div>
+                <div class="step-circle mx-auto mb-3">4</div>
                 <h5>Évaluez</h5>
                 <p class="text-muted">Laissez un avis après l'intervention pour aider la communauté</p>
             </div>
@@ -133,12 +144,54 @@
     </div>
 </section>
 
+<!-- Reviews Section (like TaskRabbit customer reviews) -->
+<section class="reviews-home-section">
+    <div class="container">
+        <h2>Ce que nos clients disent de ServicesDOM</h2>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="review-home-card">
+                    <span class="reviewer-name">Sami B.</span>
+                    <span class="stars ms-2">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </span>
+                    <p class="review-text">Un plombier est venu chez moi en moins de 2 heures. Travail rapide et professionnel. Je recommande vivement cette plateforme !</p>
+                    <a href="{% url 'service_list' %}?category=1" class="review-service-link">Plomberie</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="review-home-card">
+                    <span class="reviewer-name">Fatma K.</span>
+                    <span class="stars ms-2">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </span>
+                    <p class="review-text">J'ai trouvé une baby-sitter formidable grâce à ServicesDOM. Elle est ponctuelle, douce et mes enfants l'adorent !</p>
+                    <a href="{% url 'service_list' %}?category=4" class="review-service-link">Baby-sitting</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="review-home-card">
+                    <span class="reviewer-name">Ahmed M.</span>
+                    <span class="stars ms-2">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </span>
+                    <p class="review-text">Excellent service de ménage. La maison est impeccable et le tarif est très raisonnable. Merci ServicesDOM !</p>
+                    <a href="{% url 'service_list' %}?category=3" class="review-service-link">Ménage</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Decorative corner -->
+    <div class="deco-corner-bl"></div>
+</section>
+
 <!-- CTA Section -->
-<section class="py-5 text-center" style="background: linear-gradient(135deg, #198754, #157347);">
-    <div class="container text-white">
+<section class="cta-section text-center">
+    <div class="container">
         <h2 class="fw-bold mb-3">Vous êtes professionnel ?</h2>
         <p class="lead mb-4">Rejoignez notre plateforme et développez votre clientèle</p>
-        <a href="{% url 'register_prestataire' %}" class="btn btn-light btn-lg fw-bold px-5">
+        <a href="{% url 'register_prestataire' %}" class="btn btn-cta">
             <i class="fas fa-user-plus me-2"></i>Inscrivez-vous gratuitement
         </a>
     </div>
