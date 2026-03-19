@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section text-white text-center py-5" style="background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 50%, #0a58ca 100%);">
+    <div class="container py-5">
+        <h1 class="display-4 fw-bold mb-3">Trouvez le bon professionnel<br>pour vos services à domicile</h1>
+        <p class="lead mb-4">Plombiers, électriciens, baby-sitters et bien plus encore.<br>Réservez en quelques clics !</p>
+        <form action="{% url 'service_list' %}" method="GET" class="row g-2 justify-content-center">
+            <div class="col-md-5">
+                <input type="text" name="q" class="form-control form-control-lg" placeholder="Que recherchez-vous ? (ex: plombier, ménage...)">
+            </div>
+            <div class="col-md-3">
+                <input type="text" name="city" class="form-control form-control-lg" placeholder="Ville">
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-warning btn-lg w-100 fw-bold">
+                    <i class="fas fa-search me-1"></i>Chercher
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-4 fw-bold">Catégories de services</h2>
+        <div class="row g-4">
+            {% for category in categories %}
+            <div class="col-md-3 col-6">
+                <a href="{% url 'category_services' pk=category.pk %}" class="text-decoration-none">
+                    <div class="card text-center h-100 border-0 shadow-sm category-card">
+                        <div class="card-body py-4">
+                            <i class="fas {{ category.icon|default:'fa-tools' }} fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title text-dark">{{ category.name }}</h5>
+                            <p class="card-text text-muted small">{{ category.description|truncatewords:10 }}</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-muted">Aucune catégorie disponible pour le moment.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Featured Services -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-4 fw-bold">Services populaires</h2>
+        <div class="row g-4">
+            {% for service in featured_services %}
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm service-card">
+                    {% if service.image %}
+                    <img src="{{ service.image.url }}" class="card-img-top" alt="{{ service.title }}" style="height: 200px; object-fit: cover;">
+                    {% else %}
+                    <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 200px;">
+                        <i class="fas fa-tools fa-3x text-white"></i>
+                    </div>
+                    {% endif %}
+                    <div class="card-body">
+                        <span class="badge bg-primary mb-2">{{ service.category.name }}</span>
+                        <h5 class="card-title">{{ service.title }}</h5>
+                        <p class="card-text text-muted">{{ service.description|truncatewords:20 }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-bold text-primary">{{ service.price }} DT/{{ service.get_price_unit_display }}</span>
+                            <span class="text-warning">
+                                {% for i in "12345" %}
+                                    {% if forloop.counter <= service.average_rating %}
+                                        <i class="fas fa-star"></i>
+                                    {% else %}
+                                        <i class="far fa-star"></i>
+                                    {% endif %}
+                                {% endfor %}
+                                <small class="text-muted">({{ service.total_reviews }})</small>
+                            </span>
+                        </div>
+                        <p class="text-muted small mt-2"><i class="fas fa-map-marker-alt me-1"></i>{{ service.city }}</p>
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        <a href="{% url 'service_detail' pk=service.pk %}" class="btn btn-outline-primary w-100">Voir les détails</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-muted">Aucun service disponible pour le moment.</p>
+            </div>
+            {% endfor %}
+        </div>
+        {% if featured_services %}
+        <div class="text-center mt-4">
+            <a href="{% url 'service_list' %}" class="btn btn-primary btn-lg">Voir tous les services</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5 fw-bold">Comment ça marche ?</h2>
+        <div class="row g-4 text-center">
+            <div class="col-md-3">
+                <div class="step-circle bg-primary text-white mx-auto mb-3">1</div>
+                <h5>Recherchez</h5>
+                <p class="text-muted">Trouvez le service dont vous avez besoin par catégorie ou localisation</p>
+            </div>
+            <div class="col-md-3">
+                <div class="step-circle bg-primary text-white mx-auto mb-3">2</div>
+                <h5>Comparez</h5>
+                <p class="text-muted">Consultez les profils, avis et tarifs des prestataires</p>
+            </div>
+            <div class="col-md-3">
+                <div class="step-circle bg-primary text-white mx-auto mb-3">3</div>
+                <h5>Réservez</h5>
+                <p class="text-muted">Choisissez un créneau et réservez en quelques clics</p>
+            </div>
+            <div class="col-md-3">
+                <div class="step-circle bg-primary text-white mx-auto mb-3">4</div>
+                <h5>Évaluez</h5>
+                <p class="text-muted">Laissez un avis après l'intervention pour aider la communauté</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 text-center" style="background: linear-gradient(135deg, #198754, #157347);">
+    <div class="container text-white">
+        <h2 class="fw-bold mb-3">Vous êtes professionnel ?</h2>
+        <p class="lead mb-4">Rejoignez notre plateforme et développez votre clientèle</p>
+        <a href="{% url 'register_prestataire' %}" class="btn btn-light btn-lg fw-bold px-5">
+            <i class="fas fa-user-plus me-2"></i>Inscrivez-vous gratuitement
+        </a>
+    </div>
+</section>
+{% endblock %}

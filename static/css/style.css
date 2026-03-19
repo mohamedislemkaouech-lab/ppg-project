@@ -1,0 +1,182 @@
+/* ====== Global Styles ====== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* ====== Navbar ====== */
+.navbar-brand {
+    font-size: 1.5rem;
+}
+
+/* ====== Hero Section ====== */
+.hero-section {
+    background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 50%, #0a58ca 100%);
+}
+
+/* ====== Cards ====== */
+.service-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+}
+
+.category-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 15px;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* ====== Steps Section ====== */
+.step-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* ====== Star Rating ====== */
+.star-btn:hover {
+    transform: scale(1.2);
+    transition: transform 0.2s;
+}
+
+/* ====== Chatbot ====== */
+#chatbot-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+#chatbot-toggle {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    transition: transform 0.3s;
+}
+
+#chatbot-toggle:hover {
+    transform: scale(1.1);
+}
+
+#chatbot-window {
+    width: 380px;
+    height: 500px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    background: white;
+    position: absolute;
+    bottom: 70px;
+    right: 0;
+}
+
+.chatbot-header {
+    border-radius: 15px 15px 0 0;
+}
+
+#chatbot-messages {
+    flex: 1;
+    overflow-y: auto;
+    max-height: 350px;
+}
+
+.chat-message {
+    margin-bottom: 10px;
+    padding: 10px 15px;
+    border-radius: 15px;
+    max-width: 85%;
+    word-wrap: break-word;
+    white-space: pre-line;
+}
+
+.bot-message {
+    background-color: #f0f0f0;
+    border-radius: 15px 15px 15px 0;
+    margin-right: auto;
+}
+
+.user-message {
+    background-color: #0d6efd;
+    color: white;
+    border-radius: 15px 15px 0 15px;
+    margin-left: auto;
+}
+
+.chatbot-input {
+    background: #f8f9fa;
+}
+
+/* ====== Dashboard Stats ====== */
+.card .fa-2x {
+    opacity: 0.8;
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 768px) {
+    #chatbot-window {
+        width: 300px;
+        height: 400px;
+    }
+
+    .hero-section h1 {
+        font-size: 1.8rem;
+    }
+
+    .hero-section .lead {
+        font-size: 1rem;
+    }
+}
+
+/* ====== Alerts ====== */
+.alert {
+    border-radius: 10px;
+}
+
+/* ====== Tables ====== */
+.table th {
+    font-weight: 600;
+    color: #495057;
+}
+
+/* ====== Badges ====== */
+.badge {
+    font-weight: 500;
+    padding: 0.4em 0.8em;
+}
+
+/* ====== Form Styles ====== */
+.form-control:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+/* ====== Footer ====== */
+footer a:hover {
+    color: #0d6efd !important;
+}
